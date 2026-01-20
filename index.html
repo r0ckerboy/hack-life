@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neuro-Upgrade</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --system-blue: #00EAFF;
+        --system-bg: rgba(10, 25, 47, 0.95);
+        --system-red: #FF3333;
+      }
+
+      body {
+        font-family: 'Rajdhani', sans-serif;
+        background-color: #020610; /* Very dark navy */
+        color: #fff;
+      }
+      
+      .font-system {
+        font-family: 'Rajdhani', sans-serif;
+      }
+
+      /* THE SYSTEM GLOWS */
+      .system-glow-blue {
+        text-shadow: 0 0 5px rgba(0, 234, 255, 0.7), 0 0 10px rgba(0, 234, 255, 0.5);
+      }
+      .system-border-blue {
+        border: 1px solid var(--system-blue);
+        box-shadow: 0 0 5px rgba(0, 234, 255, 0.2), inset 0 0 10px rgba(0, 234, 255, 0.1);
+      }
+      
+      .system-glow-red {
+        text-shadow: 0 0 5px rgba(255, 51, 51, 0.7), 0 0 10px rgba(255, 51, 51, 0.5);
+      }
+      .system-border-red {
+        border: 1px solid var(--system-red);
+        box-shadow: 0 0 5px rgba(255, 51, 51, 0.2), inset 0 0 10px rgba(255, 51, 51, 0.1);
+      }
+
+      /* SYSTEM CARD STYLE */
+      .system-card {
+        background: rgba(6, 15, 30, 0.85);
+        backdrop-filter: blur(4px);
+        position: relative;
+        /* No rounded corners allowed in The System */
+        border-radius: 0px !important; 
+      }
+
+      /* Corner Accents */
+      .system-corners::before {
+        content: '';
+        position: absolute;
+        top: -1px; left: -1px;
+        width: 8px; height: 8px;
+        border-top: 2px solid currentColor;
+        border-left: 2px solid currentColor;
+        pointer-events: none;
+      }
+      .system-corners::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; right: -1px;
+        width: 8px; height: 8px;
+        border-bottom: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        pointer-events: none;
+      }
+
+      /* Animations */
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+      .animate-blink {
+        animation: blink 1.5s infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.23.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
